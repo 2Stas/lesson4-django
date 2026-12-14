@@ -1,0 +1,38 @@
+{% extends "cinema/base.html" %}
+
+{% block title %}Genres | Cinema{% endblock %}
+
+{% block content %}
+    <h1>Genres</h1>
+    {% if user.is_staff %}
+        <p><a href="{% url 'cinema:genre_create' %}">Create genre</a></p>
+    {% endif %}
+    {% if genres %}
+        <ul>
+            {% for genre in genres %}
+                <li>
+                    <h2>{{ genre.name }}</h2>
+                    {% if user.is_staff %}
+                        <a href="{% url 'cinema:genre_update' genre.pk %}">Edit</a>
+                        <a href="{% url 'cinema:genre_delete' genre.pk %}">Delete</a>
+                    {% endif %}
+                    {% with screenings=genre.screenings.all %}
+                        {% if screenings %}
+                            <ul>
+                                {% for screening in screenings %}
+                                    <li>
+                                        <a href="{% url 'cinema:screening_detail' screening.pk %}">{{ screening.title }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p>No screenings in this genre.</p>
+                        {% endif %}
+                    {% endwith %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No genres are available.</p>
+    {% endif %}
+{% endblock %}

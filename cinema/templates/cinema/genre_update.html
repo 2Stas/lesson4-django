@@ -1,0 +1,13 @@
+{% extends "cinema/base.html" %}
+
+{% block title %}Edit {{ genre.name }} | Cinema{% endblock %}
+
+{% block content %}
+    <h1>Edit genre</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save changes</button>
+    </form>
+    <p><a href="{% url 'cinema:genre_list' %}">Cancel</a></p>
+{% endblock %}

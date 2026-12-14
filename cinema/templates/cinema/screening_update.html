@@ -1,0 +1,7 @@
+{% extends "cinema/base.html" %}
+
+{% block title %}Edit {{ screening.title }} | Cinema{% endblock %}
+
+{% block content %}
+    {% include "cinema/_screening_form.html" with heading="Edit screening" submit_text="Save changes" cancel_url="cinema:screening_detail" cancel_id=screening.pk %}
+{% endblock %}

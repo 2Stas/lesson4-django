@@ -1,0 +1,13 @@
+<h1>{{ heading }}</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{{ submit_text }}</button>
+</form>
+<p>
+    {% if cancel_id %}
+        <a href="{% url cancel_url cancel_id %}">Cancel</a>
+    {% else %}
+        <a href="{% url cancel_url %}">Cancel</a>
+    {% endif %}
+</p>

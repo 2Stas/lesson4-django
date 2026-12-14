@@ -1,0 +1,44 @@
+{% load static %}
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Cinema{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'cinema/style.css' %}">
+</head>
+<body>
+    <header>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="brand" href="{% url 'cinema:home' %}">ABSOLUTE<span>/</span>Cinema</a>
+            <div class="nav-links">
+                <a href="{% url 'cinema:home' %}">Home</a>
+                <a href="{% url 'cinema:screening_list' %}">Screenings</a>
+                <a href="{% url 'cinema:hall_list' %}">Halls</a>
+                <a href="{% url 'cinema:genre_list' %}">Genres</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'cinema:ticket_list' %}">Tickets</a>
+                {% endif %}
+                {% if user.is_authenticated %}
+                    <span class="user-label">{{ user.username }}</span>
+                    <form class="logout-form" method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button class="nav-button" type="submit">Log out</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}">Log in</a>
+                    <a class="nav-cta" href="{% url 'accounts:register' %}">Register</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+    <main>
+        {% if messages %}
+            {% for message in messages %}
+                <p class="notice">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{% extends "cinema/base.html" %}
+
+{% block title %}Tickets | Cinema{% endblock %}
+
+{% block content %}
+
+    {% if tickets %}
+        <ul>
+            {% for ticket in tickets %}
+                <li>
+                    {{ ticket.client_name }} — {{ ticket.screening.title }}
+                    ({{ ticket.seats_count }} seat{{ ticket.seats_count|pluralize }})
+                    — {{ ticket.phone }}
+                    {% if user.is_staff %}
+                        <a href="{% url 'cinema:ticket_update' ticket.pk %}">Edit</a>
+                        <a href="{% url 'cinema:ticket_delete' ticket.pk %}">Delete</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No tickets have been booked yet.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "cinema/base.html" %}
+
+{% block title %}{{ screening.title }} | Cinema{% endblock %}
+
+{% block content %}
+    <h1>{{ screening.title }}</h1>
+    <p>{{ screening.description|default:"No description provided." }}</p>
+    <dl>
+        <dt>Genre</dt>
+        <dd>{{ screening.genre }}</dd>
+        <dt>Hall</dt>
+        <dd><a href="{% url 'cinema:hall_detail' screening.hall.pk %}">{{ screening.hall }}</a></dd>
+        <dt>Starts</dt>
+        <dd>{{ screening.start_time }}</dd>
+        <dt>Ticket price</dt>
+        <dd>{{ screening.price }}</dd>
+        <dt>Age limit</dt>
+        <dd>{{ screening.age_limit }}+</dd>
+        <dt>Available seats</dt>
+        <dd>{{ screening.free_seats }}</dd>
+    </dl>
+    {% if user.is_staff %}
+        <p>
+            <a href="{% url 'cinema:screening_update' screening.pk %}">Edit screening</a>
+            <a href="{% url 'cinema:screening_delete' screening.pk %}">Delete screening</a>
+        </p>
+    {% endif %}
+    {% if screening.free_seats > 0 %}
+        <p><a href="{% url 'cinema:ticket_create' %}">Buy tickets</a></p>
+    {% else %}
+        <p>All seats are occupied.</p>
+    {% endif %}
+    <p><a href="{% url 'cinema:screening_list' %}">Back to screenings</a></p>
+{% endblock %}

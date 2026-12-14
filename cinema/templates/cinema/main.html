@@ -1,0 +1,22 @@
+{% extends "cinema/base.html" %}
+
+{% block title %}Cinema{% endblock %}
+
+{% block content %}
+    <h1>Welcome to the cinema</h1>
+    <h2>Upcoming screenings</h2>
+    {% if screenings %}
+        <ul>
+            {% for screening in screenings %}
+                <li>
+                    <a href="{% url 'cinema:screening_detail' screening.pk %}">{{ screening.title }}</a>
+                    — {{ screening.start_time }}
+                    — {{ screening.genre }}
+                </li>
+            {% endfor %}
+        </ul>
+        <p><a href="{% url 'cinema:screening_list' %}">View all screenings</a></p>
+    {% else %}
+        <p>No screenings are scheduled yet.</p>
+    {% endif %}
+{% endblock %}

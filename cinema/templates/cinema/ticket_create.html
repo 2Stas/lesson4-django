@@ -1,0 +1,13 @@
+{% extends "cinema/base.html" %}
+
+{% block title %}Create ticket | Cinema{% endblock %}
+
+{% block content %}
+    <h1>Create ticket</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Create ticket</button>
+    </form>
+    <p><a href="{% url 'cinema:ticket_list' %}">Back to tickets</a></p>
+{% endblock %}

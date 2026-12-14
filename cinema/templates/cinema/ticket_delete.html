@@ -1,0 +1,13 @@
+{% extends "cinema/base.html" %}
+
+{% block title %}Delete ticket | Cinema{% endblock %}
+
+{% block content %}
+    <h1>Delete ticket</h1>
+    <p>Are you sure you want to delete the ticket for {{ ticket.client_name }} — {{ ticket.screening }}?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirm delete</button>
+    </form>
+    <p><a href="{% url 'cinema:ticket_list' %}">Cancel</a></p>
+{% endblock %}

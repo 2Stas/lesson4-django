@@ -1,0 +1,42 @@
+{% extends "cinema/base.html" %}
+
+{% block title %}Screenings | Cinema{% endblock %}
+
+{% block content %}
+    <h1>Screenings</h1>
+    {% if user.is_staff %}
+        <p><a href="{% url 'cinema:screening_create' %}">Create screening</a></p>
+    {% endif %}
+
+    <form method="get">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search by title">
+        {% if genre_id %}<input type="hidden" name="genre" value="{{ genre_id }}">{% endif %}
+        <button type="submit">Search</button>
+    </form>
+    <p>
+        <a href="{% url 'cinema:screening_list' %}{% if query %}?q={{ query|urlencode }}{% endif %}">All genres</a>
+        {% for genre in genres %}
+            <a href="{% url 'cinema:screening_list' %}?genre={{ genre.pk }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}"
+               {% if genre_id == genre.pk|stringformat:"s" %}class="active"{% endif %}>{{ genre.name }}</a>
+        {% endfor %}
+    </p>
+
+    {% if screenings %}
+        <ul>
+            {% for screening in screenings %}
+                <li>
+                    <a href="{% url 'cinema:screening_detail' screening.pk %}">{{ screening.title }}</a>
+                    — {{ screening.start_time }}
+                    — {{ screening.genre }}
+                    — {{ screening.price }}
+                    {% if user.is_staff %}
+                        <a href="{% url 'cinema:screening_update' screening.pk %}">Edit</a>
+                        <a href="{% url 'cinema:screening_delete' screening.pk %}">Delete</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No screenings are scheduled yet.</p>
+    {% endif %}
+{% endblock %}

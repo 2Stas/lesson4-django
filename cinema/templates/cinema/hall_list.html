@@ -1,0 +1,26 @@
+{% extends "cinema/base.html" %}
+
+{% block title %}Halls | Cinema{% endblock %}
+
+{% block content %}
+    <h1>Halls</h1>
+    {% if user.is_staff %}
+        <p><a href="{% url 'cinema:hall_create' %}">Create hall</a></p>
+    {% endif %}
+    {% if halls %}
+        <ul>
+            {% for hall in halls %}
+                <li>
+                    <a href="{% url 'cinema:hall_detail' hall.pk %}">{{ hall.name }}</a>
+                    — {{ hall.seats }} seats
+                    {% if user.is_staff %}
+                        <a href="{% url 'cinema:hall_update' hall.pk %}">Edit</a>
+                        <a href="{% url 'cinema:hall_delete' hall.pk %}">Delete</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No halls are available.</p>
+    {% endif %}
+{% endblock %}

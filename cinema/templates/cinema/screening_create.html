@@ -1,0 +1,7 @@
+{% extends "cinema/base.html" %}
+
+{% block title %}Add screening | Cinema{% endblock %}
+
+{% block content %}
+    {% include "cinema/_screening_form.html" with heading="Add screening" submit_text="Create screening" cancel_url="cinema:screening_list" %}
+{% endblock %}
